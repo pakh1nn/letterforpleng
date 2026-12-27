@@ -32,7 +32,7 @@ body {
     isolation: isolate;
 }
 
-/* WALL */
+/* WALL AND FLOOR */
 
 .wall {
     position: absolute;
@@ -114,9 +114,7 @@ body {
 }
 
 @keyframes windowIdle {
-    50% {
-        transform: translateY(-3px);
-    }
+    50% { transform: translateY(-3px); }
 }
 
 /* SHELF */
@@ -171,9 +169,7 @@ body {
 }
 
 @keyframes jarIdle {
-    50% {
-        transform: translateY(-4px) rotate(2deg);
-    }
+    50% { transform: translateY(-4px) rotate(2deg); }
 }
 
 /* CABINET */
@@ -261,9 +257,7 @@ body {
 }
 
 @keyframes cupIdle {
-    50% {
-        transform: rotate(3deg);
-    }
+    50% { transform: rotate(3deg); }
 }
 
 .cabinet-bottom {
@@ -326,17 +320,13 @@ body {
     );
 
     clip-path: polygon(0 0,100% 0,90% 100%,10% 100%);
-
-    border-bottom: 7px solid #593320;
 }
 
 @keyframes tableIdle {
-    50% {
-        transform: translateX(-50%) translateY(-2px);
-    }
+    50% { transform: translateX(-50%) translateY(-2px); }
 }
 
-/* CENTER SCENE */
+/* MAIN CONTENT */
 
 .scene-content {
     position: absolute;
@@ -364,9 +354,7 @@ body {
 }
 
 @keyframes titleIdle {
-    50% {
-        transform: translateY(-5px);
-    }
+    50% { transform: translateY(-5px); }
 }
 
 /* ENVELOPE */
@@ -397,13 +385,8 @@ body {
 }
 
 @keyframes envelopeIdle {
-    0%,100% {
-        transform: translateY(0) rotate(0);
-    }
-
-    50% {
-        transform: translateY(-6px) rotate(1deg);
-    }
+    0%,100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-6px) rotate(1deg); }
 }
 
 .envelope-back {
@@ -488,12 +471,8 @@ body {
 }
 
 @keyframes decorationIdle {
-    50% {
-        transform: translateY(-10px) rotate(15deg);
-    }
+    50% { transform: translateY(-10px) rotate(15deg); }
 }
-
-/* ENVELOPE OPEN */
 
 .envelope.opened {
     animation: none;
@@ -563,7 +542,7 @@ body {
     background: rgba(40,22,14,.55);
 }
 
-/* PAPER SIZE */
+/* PAPER */
 
 .paper {
     position: relative;
@@ -592,13 +571,11 @@ body {
     transform: translateY(0) scale(1);
 }
 
-/* EXPAND TO A4 */
-
 .paper.expanded {
     width: min(90vw, 560px, calc((100dvh - 65px) * 210 / 297));
 }
 
-/* 3D FLIP */
+/* PAPER FLIP */
 
 .paper-inner {
     position: relative;
@@ -712,7 +689,6 @@ body {
     font-weight: 700;
 
     line-height: 2;
-
     text-align: left;
 }
 
@@ -737,7 +713,7 @@ body {
     margin-top: 8%;
 }
 
-/* BOTTOM BUTTON */
+/* BUTTONS */
 
 .letter-button {
     display: block;
@@ -778,6 +754,72 @@ body {
     box-shadow: 0 2px 0 #bd7c72;
 }
 
+/* FOLDING FIRST LETTER INTO ENVELOPE */
+
+.paper.folding {
+    animation: foldIntoEnvelope 1.1s cubic-bezier(.7,0,.3,1) forwards;
+    pointer-events: none;
+}
+
+@keyframes foldIntoEnvelope {
+
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+
+    20% {
+        transform: translateY(25px) scale(.9,.9);
+        opacity: 1;
+    }
+
+    45% {
+        transform: translateY(80px) scale(.65,.6) rotate(4deg);
+        opacity: 1;
+    }
+
+    70% {
+        transform: translateY(145px) scale(.3,.3) rotate(-8deg);
+        opacity: .8;
+    }
+
+    100% {
+        transform: translateY(220px) scale(.04,.04);
+        opacity: 0;
+    }
+
+}
+
+/* SECOND LETTER EMERGING */
+
+.paper.second-letter {
+    animation: secondLetterPop 1.1s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes secondLetterPop {
+
+    0% {
+        transform: translateY(160px) scale(.08,.08);
+        opacity: 0;
+    }
+
+    35% {
+        transform: translateY(70px) scale(.35,.45);
+        opacity: .7;
+    }
+
+    70% {
+        transform: translateY(-15px) scale(.9,.9);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+
+}
+
 /* FLIP HINT */
 
 .flip-hint {
@@ -792,7 +834,7 @@ body {
     text-align: center;
 }
 
-/* PARTICLES */
+/* FLOATING PARTICLES */
 
 .particles {
     position: absolute;
@@ -832,6 +874,7 @@ body {
 /* TABLET */
 
 @media (max-width: 900px) {
+
     .window {
         width: 140px;
         height: 115px;
@@ -847,9 +890,10 @@ body {
         left: 4%;
         width: 180px;
     }
+
 }
 
-/* IPHONE AND SMALL SCREENS */
+/* IPHONE AND MOBILE */
 
 @media (max-width: 600px) {
 
@@ -878,11 +922,6 @@ body {
         top: 12%;
         left: 3%;
         width: 145px;
-    }
-
-    .jar {
-        transform: scale(.85);
-        transform-origin: bottom;
     }
 
     .cabinet {
@@ -939,9 +978,10 @@ body {
     .flip-hint {
         font-size: 12px;
     }
+
 }
 
-/* VERY SMALL IPHONES */
+/* SMALL IPHONES */
 
 @media (max-width: 380px) {
 
@@ -975,11 +1015,13 @@ body {
         font-size: 13px;
         padding: 9px 16px;
     }
+
 }
 
 /* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
@@ -987,4 +1029,5 @@ body {
         animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
     }
+
 }
