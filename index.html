@@ -1,341 +1,333 @@
+
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>A Little Letter For You ♡</title>
-    <link rel="stylesheet" href="./style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Letter For You ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <main class="room">
+<main class="room">
 
-        <div class="wall"></div>
-        <div class="floor"></div>
+    <div class="wall"></div>
+    <div class="floor"></div>
 
-        <div class="window">
-            <div class="window-frame">
-                <div class="window-cross"></div>
+    <div class="window">
+        <div class="window-frame">
+            <div class="window-cross"></div>
+        </div>
+        <div class="curtain curtain-left"></div>
+        <div class="curtain curtain-right"></div>
+    </div>
+
+    <div class="shelf">
+        <div class="jar jar-one"></div>
+        <div class="jar jar-two"></div>
+        <div class="small-plant">🌿</div>
+    </div>
+
+    <div class="cabinet">
+        <div class="cabinet-top"></div>
+        <div class="cabinet-door"></div>
+        <div class="cabinet-handle"></div>
+    </div>
+
+    <div class="table">
+        <div class="table-top"></div>
+        <div class="table-leg table-leg-left"></div>
+        <div class="table-leg table-leg-right"></div>
+    </div>
+
+    <section class="scene-content">
+
+        <h1 class="main-title">A LITTLE SURPRISE ♡</h1>
+        <p class="subtitle">I made something for you...</p>
+
+        <div class="envelope-area">
+
+            <div class="letter-container" id="letterContainer">
+                <div class="paper" id="paper">
+                    <div class="paper-inner" id="paperInner"></div>
+                </div>
             </div>
-            <div class="curtain curtain-left"></div>
-            <div class="curtain curtain-right"></div>
+
+            <div class="envelope" id="envelope"
+                 role="button" tabindex="0"
+                 aria-label="Open the envelope">
+
+                <div class="envelope-back"></div>
+                <div class="envelope-letter"></div>
+                <div class="envelope-front"></div>
+                <div class="envelope-flap"></div>
+                <div class="envelope-seal">♡</div>
+
+            </div>
+
         </div>
 
-        <div class="shelf">
-            <div class="jar jar-one"></div>
-            <div class="jar jar-two"></div>
-            <div class="small-plant">🌿</div>
+        <p class="hint" id="hint">
+            Tap the envelope to open it ♡
+        </p>
+
+    </section>
+
+    <div class="particles" id="particles"></div>
+    <div class="result-screen" id="resultScreen"></div>
+
+</main>
+
+<script>
+const envelope = document.getElementById("envelope");
+const letterContainer = document.getElementById("letterContainer");
+const paper = document.getElementById("paper");
+const paperInner = document.getElementById("paperInner");
+const hint = document.getElementById("hint");
+const resultScreen = document.getElementById("resultScreen");
+const particles = document.getElementById("particles");
+
+let stage = 0;
+let busy = false;
+let currentLetter = 1;
+
+const firstLetter = `
+<div class="paper-side paper-front">
+    <div class="paper-content">
+        <div class="paper-decoration">♡ ✦ ♡</div>
+        <h2>To Someone Special</h2>
+        <div class="divider"></div>
+        <p>
+            Hi! ♡
+            <br><br>
+            I wanted to make something special
+            for you instead of just sending
+            an ordinary message.
+            <br><br>
+            So I made this little letter.
+            I hope it makes you smile.
+            <br><br>
+            There's one more thing...
+        </p>
+        <div class="signature">
+            With love, ♡
+            <br>
+            Your Name
         </div>
+        <div class="paper-decoration bottom-decoration">♡</div>
+    </div>
+</div>
 
-        <div class="cabinet">
-            <div class="cabinet-top"></div>
-            <div class="cabinet-door"></div>
-            <div class="cabinet-handle"></div>
+<div class="paper-side paper-back">
+    <div class="paper-content">
+        <div class="paper-decoration">♡ ✦ ♡</div>
+        <h2>One More Thing...</h2>
+        <div class="divider"></div>
+        <p>
+            I have another little letter
+            waiting for you.
+            <br><br>
+            Are you ready?
+        </p>
+        <button class="letter-button" id="nextLetterButton">
+            Open the next letter ♡
+        </button>
+        <div class="paper-decoration bottom-decoration">♡</div>
+    </div>
+</div>
+`;
+
+const secondLetter = `
+<div class="paper-side paper-front second-page">
+    <div class="paper-content">
+        <div class="paper-decoration">♡ ✦ ♡</div>
+        <h2>มีอะไรจะถามหน่อย ♡</h2>
+        <div class="divider"></div>
+        <p class="question-text">
+            เป็นแฟนกันไหม?
+            <br>♡
+        </p>
+        <div class="answer-buttons">
+            <button class="letter-button yes-button" id="yesButton">
+                เป็น!!!
+            </button>
+            <button class="letter-button no-button" id="noButton">
+                ไม่
+            </button>
         </div>
+        <div class="paper-decoration bottom-decoration">♡</div>
+    </div>
+</div>
+`;
 
-        <div class="table">
-            <div class="table-top"></div>
-            <div class="table-leg table-leg-left"></div>
-            <div class="table-leg table-leg-right"></div>
-        </div>
+paperInner.innerHTML = firstLetter;
 
-        <section class="scene-content">
+function openEnvelope() {
+    if (stage !== 0 || busy) return;
 
-            <h1 class="main-title">A LITTLE SURPRISE ♡</h1>
-            <p class="subtitle">I made something for you...</p>
+    busy = true;
+    stage = 1;
+    envelope.classList.add("open");
+    hint.textContent = "Tap the letter to read it ♡";
 
-            <div class="envelope-area">
+    setTimeout(() => {
+        letterContainer.classList.add("visible");
+        paper.classList.add("emerge");
+        busy = false;
+    }, 650);
+}
 
-                <div class="letter-container" id="letterContainer">
-                    <div class="paper" id="paper">
-                        <div class="paper-inner" id="paperInner"></div>
-                    </div>
-                </div>
+envelope.addEventListener("click", openEnvelope);
 
-                <div class="envelope" id="envelope">
-                    <div class="envelope-back"></div>
-                    <div class="envelope-letter"></div>
-                    <div class="envelope-front"></div>
-                    <div class="envelope-flap"></div>
-                    <div class="envelope-seal">♡</div>
-                </div>
+envelope.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openEnvelope();
+    }
+});
 
-            </div>
+paper.addEventListener("click", event => {
+    if (event.target.closest("button")) return;
+    if (busy || stage < 1) return;
 
-            <p class="hint" id="hint">Tap the envelope to open it ♡</p>
+    if (!paper.classList.contains("expanded")) {
+        paper.classList.add("expanded");
+        stage = 2;
+        hint.textContent = "Tap the letter again to turn it over ♡";
+        return;
+    }
 
-        </section>
+    if (currentLetter === 1 &&
+        !paper.classList.contains("flipped")) {
+        paper.classList.add("flipped");
+        stage = 3;
+        hint.textContent = "There's something else inside ♡";
+    }
+});
 
-        <div class="particles" id="particles"></div>
-        <div class="result-screen" id="resultScreen"></div>
+letterContainer.addEventListener("click", event => {
+    if (event.target.closest("#nextLetterButton")) {
+        event.stopPropagation();
+        switchLetter();
+    }
 
-    </main>
+    if (event.target.closest("#yesButton")) {
+        event.stopPropagation();
+        showCelebration();
+    }
 
-    <script>
-        const envelope = document.getElementById("envelope");
-        const letterContainer = document.getElementById("letterContainer");
-        const paper = document.getElementById("paper");
-        const paperInner = document.getElementById("paperInner");
-        const hint = document.getElementById("hint");
-        const resultScreen = document.getElementById("resultScreen");
-        const particles = document.getElementById("particles");
+    if (event.target.closest("#noButton")) {
+        event.stopPropagation();
+        showShutdown();
+    }
+});
 
-        let stage = 0;
-        let busy = false;
-        let currentLetter = 1;
+function switchLetter() {
+    if (busy || currentLetter !== 1) return;
 
-        const firstLetter = `
-            <div class="paper-side paper-front">
-                <div class="paper-content">
-                    <div class="paper-decoration">♡ ✦ ♡</div>
+    busy = true;
+    hint.textContent = "";
+    paper.classList.add("folding");
 
-                    <h2>To Someone Special</h2>
+    setTimeout(() => {
+        letterContainer.classList.remove("visible");
+        envelope.classList.remove("open");
 
-                    <div class="divider"></div>
+        setTimeout(() => {
+            paperInner.innerHTML = secondLetter;
 
-                    <p>
-                        Hi! ♡
-                        <br><br>
-                        I wanted to make something special
-                        for you instead of just sending
-                        an ordinary message.
-                        <br><br>
-                        So I made this little letter.
-                        I hope it makes you smile.
-                        <br><br>
-                        There's one more thing...
-                    </p>
+            paper.classList.remove(
+                "flipped",
+                "expanded",
+                "folding",
+                "emerge"
+            );
 
-                    <div class="signature">
-                        With love, ♡
-                        <br>
-                        Your Name
-                    </div>
-
-                    <div class="paper-decoration bottom-decoration">♡</div>
-                </div>
-            </div>
-
-            <div class="paper-side paper-back">
-                <div class="paper-content">
-                    <div class="paper-decoration">♡ ✦ ♡</div>
-
-                    <h2>One More Thing...</h2>
-
-                    <div class="divider"></div>
-
-                    <p>
-                        I have another little letter
-                        waiting for you.
-                        <br><br>
-                        Are you ready?
-                    </p>
-
-                    <button class="letter-button" id="nextLetterButton">
-                        Open the next letter ♡
-                    </button>
-
-                    <div class="paper-decoration bottom-decoration">♡</div>
-                </div>
-            </div>
-        `;
-
-        const secondLetter = `
-            <div class="paper-side paper-front second-page">
-                <div class="paper-content">
-                    <div class="paper-decoration">♡ ✦ ♡</div>
-
-                    <h2>มีอะไรจะถามหน่อย ♡</h2>
-
-                    <div class="divider"></div>
-
-                    <p class="question-text">
-                        เป็นแฟนกันไหม?
-                        <br>
-                        ♡
-                    </p>
-
-                    <div class="answer-buttons">
-                        <button class="letter-button yes-button" id="yesButton">
-                            เป็น!!!
-                        </button>
-
-                        <button class="letter-button no-button" id="noButton">
-                            ไม่
-                        </button>
-                    </div>
-
-                    <div class="paper-decoration bottom-decoration">♡</div>
-                </div>
-            </div>
-        `;
-
-        paperInner.innerHTML = firstLetter;
-
-        envelope.addEventListener("click", function () {
-            if (stage !== 0 || busy) return;
-
-            busy = true;
-            stage = 1;
+            currentLetter = 2;
 
             envelope.classList.add("open");
-            hint.textContent = "Tap the letter to read it ♡";
+            letterContainer.classList.add("visible");
+            paper.classList.add("second-emerge");
 
-            setTimeout(function () {
-                letterContainer.classList.add("visible");
-                paper.classList.add("emerge");
-                busy = false;
-            }, 650);
-        });
+            hint.textContent = "A second letter, just for you ♡";
 
-        paper.addEventListener("click", function (event) {
-            if (event.target.closest("button")) return;
-            if (busy || stage < 1) return;
-
-            if (!paper.classList.contains("expanded")) {
+            setTimeout(() => {
+                paper.classList.remove("second-emerge");
                 paper.classList.add("expanded");
-                stage = 2;
-                hint.textContent = "Tap the letter again to turn it over ♡";
-                return;
-            }
+                stage = 4;
+                busy = false;
+            }, 900);
 
-            if (currentLetter === 1 && !paper.classList.contains("flipped")) {
-                paper.classList.add("flipped");
-                stage = 3;
-                hint.textContent = "There's something else inside ♡";
-            }
-        });
+        }, 450);
+    }, 850);
+}
 
-        letterContainer.addEventListener("click", function (event) {
-            if (event.target.closest("#nextLetterButton")) {
-                event.stopPropagation();
-                switchLetter();
-            }
+function showCelebration() {
+    resultScreen.className = "result-screen show celebration";
 
-            if (event.target.closest("#yesButton")) {
-                event.stopPropagation();
-                showCelebration();
-            }
+    resultScreen.innerHTML = `
+        <div class="celebration-content">
+            <div class="big-heart">💗</div>
+            <h1>YAYYYYY!!!</h1>
+            <p>รู้แล้วว่าต้องตอบแบบนี้! 🥰</p>
+            <p class="love-message">รักนะ 💕</p>
+        </div>
+    `;
 
-            if (event.target.closest("#noButton")) {
-                event.stopPropagation();
-                showShutdown();
-            }
-        });
+    const emojis = ["💗", "💕", "💖", "✨", "🌸", "🎉", "💝", "❤️"];
 
-        function switchLetter() {
-            if (busy || currentLetter !== 1) return;
+    for (let i = 0; i < 120; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti";
+        piece.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        piece.style.left = Math.random() * 100 + "%";
+        piece.style.animationDuration = (2 + Math.random() * 4) + "s";
+        piece.style.animationDelay = Math.random() * 2 + "s";
+        piece.style.fontSize = (15 + Math.random() * 25) + "px";
+        resultScreen.appendChild(piece);
+    }
 
-            busy = true;
-            hint.textContent = "";
+    for (let i = 0; i < 12; i++) {
+        const firework = document.createElement("div");
+        firework.className = "firework";
+        firework.textContent = ["🎆", "🎇", "✨"][i % 3];
+        firework.style.left = Math.random() * 90 + "%";
+        firework.style.top = Math.random() * 80 + "%";
+        firework.style.animationDelay = Math.random() * 2 + "s";
+        resultScreen.appendChild(firework);
+    }
+}
 
-            paper.classList.add("folding");
+function showShutdown() {
+    resultScreen.className = "result-screen show shutdown";
+    resultScreen.innerHTML = "";
+}
 
-            setTimeout(function () {
-                letterContainer.classList.remove("visible");
-                envelope.classList.remove("open");
+const particleEmojis = ["♡", "✦", "♥", "✨"];
 
-                setTimeout(function () {
-                    paperInner.innerHTML = secondLetter;
+function createParticle() {
+    const particle = document.createElement("span");
+    particle.className = "floating-particle";
+    particle.textContent = particleEmojis[
+        Math.floor(Math.random() * particleEmojis.length)
+    ];
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.animationDuration = (5 + Math.random() * 6) + "s";
+    particle.style.fontSize = (12 + Math.random() * 14) + "px";
 
-                    paper.classList.remove("flipped");
-                    paper.classList.remove("expanded");
-                    paper.classList.remove("folding");
-                    paper.classList.add("second-emerge");
+    particles.appendChild(particle);
 
-                    currentLetter = 2;
+    setTimeout(() => particle.remove(), 11000);
+}
 
-                    envelope.classList.add("open");
-                    letterContainer.classList.add("visible");
-
-                    hint.textContent = "A second letter, just for you ♡";
-
-                    setTimeout(function () {
-                        paper.classList.remove("second-emerge");
-                        paper.classList.add("expanded");
-                        stage = 4;
-                        busy = false;
-                    }, 900);
-
-                }, 450);
-
-            }, 850);
-        }
-
-        function showCelebration() {
-            resultScreen.className = "result-screen show celebration";
-
-            resultScreen.innerHTML = `
-                <div class="celebration-content">
-                    <div class="big-heart">💗</div>
-                    <h1>YAYYYYY!!!</h1>
-                    <p>รู้แล้วว่าต้องตอบแบบนี้! 🥰</p>
-                    <p class="love-message">รักนะ 💕</p>
-                </div>
-            `;
-
-            const emojis = ["💗", "💕", "💖", "✨", "🌸", "🎉", "💝", "❤️"];
-
-            for (let i = 0; i < 120; i++) {
-                const piece = document.createElement("div");
-
-                piece.className = "confetti";
-                piece.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-
-                piece.style.left = Math.random() * 100 + "%";
-                piece.style.animationDuration = (2 + Math.random() * 4) + "s";
-                piece.style.animationDelay = Math.random() * 2 + "s";
-                piece.style.fontSize = (15 + Math.random() * 25) + "px";
-
-                resultScreen.appendChild(piece);
-            }
-
-            for (let i = 0; i < 12; i++) {
-                const firework = document.createElement("div");
-
-                firework.className = "firework";
-                firework.textContent = ["🎆", "🎇", "✨"][i % 3];
-
-                firework.style.left = Math.random() * 90 + "%";
-                firework.style.top = Math.random() * 80 + "%";
-                firework.style.animationDelay = Math.random() * 2 + "s";
-
-                resultScreen.appendChild(firework);
-            }
-        }
-
-        function showShutdown() {
-            resultScreen.className = "result-screen show shutdown";
-            resultScreen.innerHTML = "";
-        }
-
-        const particleEmojis = ["♡", "✦", "♥", "✨"];
-
-        function createParticle() {
-            const particle = document.createElement("span");
-
-            particle.className = "floating-particle";
-            particle.textContent = particleEmojis[
-                Math.floor(Math.random() * particleEmojis.length)
-            ];
-
-            particle.style.left = Math.random() * 100 + "%";
-            particle.style.animationDuration = (5 + Math.random() * 6) + "s";
-            particle.style.fontSize = (12 + Math.random() * 14) + "px";
-
-            particles.appendChild(particle);
-
-            setTimeout(function () {
-                particle.remove();
-            }, 11000);
-        }
-
-        setInterval(createParticle, 700);
-    </script>
+setInterval(createParticle, 700);
+</script>
 
 </body>
 </html>
