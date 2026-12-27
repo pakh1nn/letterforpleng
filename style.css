@@ -5,23 +5,34 @@
     box-sizing: border-box;
 }
 
+html {
+    width: 100%;
+    height: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+
 body {
+    width: 100%;
     height: 100vh;
+    height: 100dvh;
     overflow: hidden;
     font-family: 'Nunito', sans-serif;
     background: #68402e;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
 }
 
 .room {
     position: relative;
     width: 100%;
     height: 100vh;
-    height: 100svh;
+    height: 100dvh;
     overflow: hidden;
     background: #b99a70;
+    isolation: isolate;
 }
 
-/* ROOM WALL */
+/* WALL */
 
 .wall {
     position: absolute;
@@ -103,7 +114,9 @@ body {
 }
 
 @keyframes windowIdle {
-    50% { transform: translateY(-3px); }
+    50% {
+        transform: translateY(-3px);
+    }
 }
 
 /* SHELF */
@@ -158,7 +171,9 @@ body {
 }
 
 @keyframes jarIdle {
-    50% { transform: translateY(-4px) rotate(2deg); }
+    50% {
+        transform: translateY(-4px) rotate(2deg);
+    }
 }
 
 /* CABINET */
@@ -246,7 +261,9 @@ body {
 }
 
 @keyframes cupIdle {
-    50% { transform: rotate(3deg); }
+    50% {
+        transform: rotate(3deg);
+    }
 }
 
 .cabinet-bottom {
@@ -314,10 +331,12 @@ body {
 }
 
 @keyframes tableIdle {
-    50% { transform: translateX(-50%) translateY(-2px); }
+    50% {
+        transform: translateX(-50%) translateY(-2px);
+    }
 }
 
-/* CENTER CONTENT */
+/* CENTER SCENE */
 
 .scene-content {
     position: absolute;
@@ -345,7 +364,9 @@ body {
 }
 
 @keyframes titleIdle {
-    50% { transform: translateY(-5px); }
+    50% {
+        transform: translateY(-5px);
+    }
 }
 
 /* ENVELOPE */
@@ -364,6 +385,7 @@ body {
     box-shadow: 7px 9px 0 rgba(53,29,20,.35);
 
     cursor: pointer;
+    touch-action: manipulation;
 
     animation: envelopeIdle 3s ease-in-out infinite;
 
@@ -375,8 +397,13 @@ body {
 }
 
 @keyframes envelopeIdle {
-    0%,100% { transform: translateY(0) rotate(0); }
-    50% { transform: translateY(-6px) rotate(1deg); }
+    0%,100% {
+        transform: translateY(0) rotate(0);
+    }
+
+    50% {
+        transform: translateY(-6px) rotate(1deg);
+    }
 }
 
 .envelope-back {
@@ -461,10 +488,12 @@ body {
 }
 
 @keyframes decorationIdle {
-    50% { transform: translateY(-10px) rotate(15deg); }
+    50% {
+        transform: translateY(-10px) rotate(15deg);
+    }
 }
 
-/* ENVELOPE OPENING */
+/* ENVELOPE OPEN */
 
 .envelope.opened {
     animation: none;
@@ -493,11 +522,9 @@ body {
 
     color: #fff0d9;
     text-shadow: 1px 2px #70452e;
-
-    transition: opacity .3s;
 }
 
-/* LETTER CONTAINER */
+/* LETTER OVERLAY */
 
 .letter-container {
     position: fixed;
@@ -506,14 +533,20 @@ body {
     z-index: 30;
 
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+
+    padding:
+        max(12px, env(safe-area-inset-top))
+        max(12px, env(safe-area-inset-right))
+        max(12px, env(safe-area-inset-bottom))
+        max(12px, env(safe-area-inset-left));
 
     background: rgba(40,22,14,0);
 
     opacity: 0;
     visibility: hidden;
-
     pointer-events: none;
 
     transition:
@@ -527,23 +560,23 @@ body {
     visibility: visible;
     pointer-events: auto;
 
-    background: rgba(40,22,14,.48);
+    background: rgba(40,22,14,.55);
 }
 
-/* PAPER SIZE: HALF A4 / A5 */
+/* PAPER SIZE */
 
 .paper {
-    width: min(42vw, 280px);
+    position: relative;
+    flex-shrink: 0;
+
+    width: min(42vw, 280px, calc((100dvh - 65px) * 210 / 297));
 
     aspect-ratio: 210 / 297;
-
-    max-height: calc(100svh - 32px);
-
-    position: relative;
 
     perspective: 1800px;
 
     cursor: pointer;
+    touch-action: manipulation;
 
     transform: translateY(100px) scale(.55);
     opacity: 0;
@@ -559,13 +592,13 @@ body {
     transform: translateY(0) scale(1);
 }
 
-/* EXPAND TO FULL A4 */
+/* EXPAND TO A4 */
 
 .paper.expanded {
-    width: min(90vw, 560px, calc((100svh - 32px) * 210 / 297));
+    width: min(90vw, 560px, calc((100dvh - 65px) * 210 / 297));
 }
 
-/* PAPER 3D FLIP */
+/* 3D FLIP */
 
 .paper-inner {
     position: relative;
@@ -589,8 +622,13 @@ body {
     inset: 0;
 
     backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
 
-    overflow: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
 
     background:
         linear-gradient(
@@ -676,8 +714,6 @@ body {
     line-height: 2;
 
     text-align: left;
-
-    white-space: normal;
 }
 
 .signature {
@@ -701,7 +737,62 @@ body {
     margin-top: 8%;
 }
 
-/* FLOATING PARTICLES */
+/* BOTTOM BUTTON */
+
+.letter-button {
+    display: block;
+    flex-shrink: 0;
+
+    margin: 35px auto 15px;
+    padding: 12px 24px;
+
+    border: 2px solid #d18e83;
+    border-radius: 30px;
+
+    background: #e9a99e;
+    color: #fffaf0;
+
+    font-family: 'Baloo 2', cursive;
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+    touch-action: manipulation;
+
+    box-shadow: 0 4px 0 #bd7c72;
+
+    transition:
+        transform .2s ease,
+        background .2s ease,
+        box-shadow .2s ease;
+}
+
+.letter-button:hover {
+    background: #d98e87;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 0 #bd7c72;
+}
+
+.letter-button:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #bd7c72;
+}
+
+/* FLIP HINT */
+
+.flip-hint {
+    margin-top: 14px;
+
+    font-family: 'Baloo 2', cursive;
+    font-size: 14px;
+
+    color: #fff0d9;
+    text-shadow: 1px 2px #70452e;
+
+    text-align: center;
+}
+
+/* PARTICLES */
 
 .particles {
     position: absolute;
@@ -738,35 +829,29 @@ body {
     }
 }
 
-/* MOBILE */
+/* TABLET */
 
-@media(max-width:600px) {
-
+@media (max-width: 900px) {
     .window {
-        width: 115px;
-        height: 100px;
-        right: 5%;
-    }
-
-    .shelf {
-        left: 3%;
-        width: 150px;
+        width: 140px;
+        height: 115px;
     }
 
     .cabinet {
-        right: 3%;
-        width: 125px;
-        height: 150px;
+        right: 5%;
+        transform: scale(.85);
+        transform-origin: bottom right;
     }
 
-    .table {
-        width: 320px;
+    .shelf {
+        left: 4%;
+        width: 180px;
     }
+}
 
-    .envelope {
-        width: 270px;
-        height: 180px;
-    }
+/* IPHONE AND SMALL SCREENS */
+
+@media (max-width: 600px) {
 
     .scene-content {
         top: 43%;
@@ -774,24 +859,127 @@ body {
 
     #title {
         font-size: 21px;
+        margin-bottom: 30px;
+    }
+
+    .window {
+        width: 105px;
+        height: 85px;
+        right: 4%;
+        top: 7%;
+        border-width: 8px;
+    }
+
+    .window-inner {
+        font-size: 35px;
+    }
+
+    .shelf {
+        top: 12%;
+        left: 3%;
+        width: 145px;
+    }
+
+    .jar {
+        transform: scale(.85);
+        transform-origin: bottom;
+    }
+
+    .cabinet {
+        right: -2%;
+        bottom: 22%;
+        transform: scale(.7);
+        transform-origin: bottom right;
+    }
+
+    .table {
+        width: 310px;
+        bottom: 3%;
+        transform: translateX(-50%) scale(.85);
+        transform-origin: bottom center;
+    }
+
+    .envelope {
+        width: 260px;
+        height: 175px;
+    }
+
+    .hint {
+        font-size: 14px;
+        margin-top: 55px;
     }
 
     .paper {
-        width: min(65vw, 240px);
+        width: min(78vw, 250px, calc((100dvh - 65px) * 210 / 297));
     }
 
     .paper.expanded {
-        width: min(92vw, calc((100svh - 24px) * 210 / 297));
+        width: min(92vw, 560px, calc((100dvh - 65px) * 210 / 297));
     }
 
     .paper-side {
         padding: 7%;
     }
+
+    .paper-content p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .paper-content h2 {
+        font-size: 23px;
+    }
+
+    .letter-button {
+        font-size: 15px;
+        padding: 10px 20px;
+        margin-top: 25px;
+    }
+
+    .flip-hint {
+        font-size: 12px;
+    }
 }
 
-/* ACCESSIBILITY */
+/* VERY SMALL IPHONES */
 
-@media(prefers-reduced-motion: reduce) {
+@media (max-width: 380px) {
+
+    #title {
+        font-size: 19px;
+    }
+
+    .envelope {
+        width: 235px;
+        height: 160px;
+    }
+
+    .paper.expanded {
+        width: min(94vw, calc((100dvh - 65px) * 210 / 297));
+    }
+
+    .paper-side {
+        padding: 6%;
+    }
+
+    .paper-content p {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .paper-content h2 {
+        font-size: 20px;
+    }
+
+    .letter-button {
+        font-size: 13px;
+        padding: 9px 16px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
@@ -800,4 +988,3 @@ body {
         transition-duration: .01ms !important;
     }
 }
-
