@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Letter ♡</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="room">
+        <div class="wall"></div>
+        <div class="floor"></div>
+
+        <div class="window">
+            <div class="window-inner"></div>
+        </div>
+
+        <div class="shelf">
+            <div class="jar"></div>
+            <div class="jar"></div>
+            <div class="jar"></div>
+            <div class="jar"></div>
+        </div>
+
+        <div class="cabinet">
+            <div class="cabinet-top">
+                <div></div>
+                <div></div>
+            </div>
+            <div class="cabinet-middle">
+                <div class="cup"></div>
+                <div class="cup green"></div>
+            </div>
+            <div class="cabinet-bottom"></div>
+        </div>
+
+        <div class="table">
+            <div class="table-leg"></div>
+            <div class="table-top"></div>
+        </div>
+
+        <div class="card-area">
+            <div class="title" id="title">
+                A little something for you ♡
+            </div>
+
+            <div class="envelope" id="envelope">
+                <div class="envelope-back"></div>
+
+                <div class="letter">
+                    <div class="letter-inner">
+
+                        <div class="letter-front">
+                            <h2>Dear Someone ♡</h2>
+                            <p>
+                                Write your first message here.
+                                <br><br>
+                                I have something to tell you...
+                            </p>
+                        </div>
+
+                        <div class="letter-back">
+                            <h2>One More Thing ♡</h2>
+                            <p>
+                                Write your second message here.
+                                <br><br>
+                                With love,
+                                <br>
+                                Your Name ♡
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="envelope-bottom"></div>
+                <div class="flap"></div>
+                <div class="seal">♥</div>
+
+                <div class="decoration one">✦</div>
+                <div class="decoration two">♡</div>
+            </div>
+
+            <div class="hint" id="hint">
+                CLICK TO OPEN
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const envelope = document.getElementById("envelope");
+        const title = document.getElementById("title");
+        const hint = document.getElementById("hint");
+
+        let stage = 0;
+
+        envelope.addEventListener("click", function() {
+            if (stage === 0) {
+                envelope.classList.add("open");
+                title.textContent = "A message just for you ♡";
+                hint.textContent = "CLICK THE LETTER TO FLIP";
+                stage = 1;
+            } 
+            else if (stage === 1) {
+                envelope.classList.add("flipped");
+                title.textContent = "There's more to the story ♡";
+                hint.textContent = "CLICK AGAIN TO CLOSE";
+                stage = 2;
+            } 
+            else {
+                envelope.classList.remove("flipped");
+                envelope.classList.remove("open");
+                title.textContent = "A little something for you ♡";
+                hint.textContent = "CLICK TO OPEN";
+                stage = 0;
+            }
+        });
+
+        for (let i = 0; i < 30; i++) {
+            const dust = document.createElement("div");
+
+            dust.className = "dust";
+            dust.style.left = Math.random() * 100 + "%";
+            dust.style.top = Math.random() * 100 + "%";
+            dust.style.animationDelay = Math.random() * 8 + "s";
+            dust.style.animationDuration = 5 + Math.random() * 8 + "s";
+
+            document.querySelector(".room").appendChild(dust);
+        }
+    </script>
+</body>
+</html>
