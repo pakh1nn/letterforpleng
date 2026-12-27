@@ -3,8 +3,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#b99a70">
 <title>A Little Letter ♡</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,7 +51,7 @@
         <div class="table-top"></div>
     </div>
 
-    <div class="scene-content">
+    <div class="scene-content" id="sceneContent">
 
         <h1 id="title">A little something for you ♡</h1>
 
@@ -61,16 +61,15 @@
             <div class="envelope-bottom"></div>
             <div class="flap"></div>
             <div class="seal">♥</div>
-
             <div class="envelope-decoration">✦</div>
 
         </div>
 
-        <p class="hint" id="hint">CLICK TO OPEN</p>
+        <p class="hint" id="hint">TAP TO OPEN ♡</p>
 
     </div>
 
-    <!-- LETTER -->
+    <!-- LETTER OVERLAY -->
 
     <div class="letter-container" id="letterContainer">
 
@@ -78,7 +77,7 @@
 
             <div class="paper-inner" id="paperInner">
 
-                <!-- FRONT OF LETTER -->
+                <!-- FIRST SIDE -->
 
                 <div class="paper-side paper-front">
 
@@ -113,7 +112,7 @@
 
                 </div>
 
-                <!-- BACK OF LETTER -->
+                <!-- SECOND SIDE -->
 
                 <div class="paper-side paper-back">
 
@@ -139,6 +138,10 @@
                             Always yours ♡
                         </div>
 
+                        <button class="letter-button" id="closeButton">
+                            Back to the beginning ♡
+                        </button>
+
                         <div class="paper-bottom-decoration">♡</div>
 
                     </div>
@@ -149,9 +152,13 @@
 
         </div>
 
+        <div class="flip-hint" id="flipHint">
+            Tap the letter to continue ♡
+        </div>
+
     </div>
 
-    <!-- FLOATING DECORATIONS -->
+    <!-- FLOATING PARTICLES -->
 
     <div class="particles" id="particles"></div>
 
@@ -163,28 +170,55 @@ const envelope = document.getElementById("envelope");
 const letterContainer = document.getElementById("letterContainer");
 const paper = document.getElementById("paper");
 const paperInner = document.getElementById("paperInner");
+const closeButton = document.getElementById("closeButton");
 
 const title = document.getElementById("title");
 const hint = document.getElementById("hint");
+const flipHint = document.getElementById("flipHint");
 
 let stage = 0;
+let busy = false;
+
+function resetLetter() {
+
+    if (busy) return;
+
+    busy = true;
+    stage = 0;
+
+    paperInner.classList.remove("flipped");
+    paper.classList.remove("expanded");
+
+    letterContainer.classList.remove("visible");
+    envelope.classList.remove("opened");
+
+    title.textContent = "A little something for you ♡";
+    hint.textContent = "TAP TO OPEN ♡";
+    flipHint.textContent = "Tap the letter to continue ♡";
+
+    setTimeout(() => {
+        busy = false;
+    }, 1200);
+
+}
 
 envelope.addEventListener("click", function() {
 
-    if (stage !== 0) return;
+    if (stage !== 0 || busy) return;
 
     stage = 1;
 
     envelope.classList.add("opened");
-
     letterContainer.classList.add("visible");
 
     title.textContent = "A message just for you ♡";
-    hint.textContent = "CLICK THE LETTER TO UNFOLD";
+    hint.textContent = "OPEN YOUR LETTER";
 
 });
 
-letterContainer.addEventListener("click", function() {
+paper.addEventListener("click", function() {
+
+    if (busy) return;
 
     if (stage === 1) {
 
@@ -193,7 +227,7 @@ letterContainer.addEventListener("click", function() {
         paper.classList.add("expanded");
 
         title.textContent = "Something special for you ♡";
-        hint.textContent = "CLICK THE LETTER TO TURN IT OVER";
+        flipHint.textContent = "Tap to see the other side ♡";
 
     }
 
@@ -204,25 +238,17 @@ letterContainer.addEventListener("click", function() {
         paperInner.classList.add("flipped");
 
         title.textContent = "And there's more... ♡";
-        hint.textContent = "CLICK AGAIN TO CLOSE";
+        flipHint.textContent = "Enjoy your little surprise ♡";
 
     }
 
-    else if (stage === 3) {
+});
 
-        stage = 0;
+closeButton.addEventListener("click", function(event) {
 
-        paperInner.classList.remove("flipped");
-        paper.classList.remove("expanded");
+    event.stopPropagation();
 
-        letterContainer.classList.remove("visible");
-
-        envelope.classList.remove("opened");
-
-        title.textContent = "A little something for you ♡";
-        hint.textContent = "CLICK TO OPEN";
-
-    }
+    resetLetter();
 
 });
 
@@ -251,4 +277,3 @@ for (let i = 0; i < 35; i++) {
 
 </body>
 </html>
-
