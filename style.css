@@ -10,6 +10,7 @@ html {
     height: 100%;
     -webkit-text-size-adjust: 100%;
 }
+
 body {
     width: 100%;
     height: 100vh;
@@ -753,6 +754,28 @@ body {
     box-shadow: 0 2px 0 #bd7c72;
 }
 
+/* QUESTION AND ANSWER BUTTONS */
+
+.question-text {
+    text-align: center !important;
+    font-size: clamp(16px, 3vw, 22px) !important;
+    margin-top: 15px;
+}
+
+.answer-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    margin-top: 25px;
+    width: 100%;
+}
+
+.answer-buttons .letter-button {
+    margin: 5px auto;
+    min-width: 140px;
+}
+
 /* FOLDING FIRST LETTER INTO ENVELOPE */
 
 .paper.folding {
@@ -974,6 +997,20 @@ body {
         margin-top: 25px;
     }
 
+    .answer-buttons {
+        margin-top: 18px;
+        gap: 0;
+    }
+
+    .answer-buttons .letter-button {
+        min-width: 130px;
+        margin: 5px auto;
+    }
+
+    .question-text {
+        font-size: 18px !important;
+    }
+
     .flip-hint {
         font-size: 12px;
     }
@@ -1013,6 +1050,10 @@ body {
     .letter-button {
         font-size: 13px;
         padding: 9px 16px;
+    }
+
+    .question-text {
+        font-size: 16px !important;
     }
 
 }
