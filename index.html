@@ -1,10 +1,10 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Letter For You ♡</title>
+<title>HAPPY NEW YEAR ♡</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -103,6 +103,7 @@ const firstLetter = `
         <div class="paper-decoration">♡ ✦ ♡</div>
         <h2>To Someone Special</h2>
         <div class="divider"></div>
+
         <p>
             ปีใหม่แล้วววว
             <br><br>
@@ -113,11 +114,13 @@ const firstLetter = `
             <br><br>
             ที่สำคัญ ปีนี้เราขอติดอยู่กับเพลงไปตลอดทั้งปี งั่ม
         </p>
+
         <div class="signature">
             จาก, ♡
             <br>
             Mochi!
         </div>
+
         <div class="paper-decoration bottom-decoration">♡</div>
     </div>
 </div>
@@ -127,12 +130,45 @@ const firstLetter = `
         <div class="paper-decoration">♡ ✦ ♡</div>
         <h2>เรารู้จักกันมาแล้ว...</h2>
         <div class="divider"></div>
+
         <p>
             เริ่มคุยกันมาตั้งแต่วันที่ 16 ก.ย. 2569
         </p>
+
+        <div class="timer-container">
+            <p class="timer-title">เวลาที่เรารู้จักกัน ♡</p>
+
+            <div class="timer">
+                <div class="timer-unit">
+                    <span id="days">0</span>
+                    <small>วัน</small>
+                </div>
+
+                <div class="timer-unit">
+                    <span id="hours">00</span>
+                    <small>ชั่วโมง</small>
+                </div>
+
+                <div class="timer-unit">
+                    <span id="minutes">00</span>
+                    <small>นาที</small>
+                </div>
+
+                <div class="timer-unit">
+                    <span id="seconds">00</span>
+                    <small>วินาที</small>
+                </div>
+            </div>
+
+            <p class="timer-footer">
+                และยังมีต่อไปเรื่อยๆเลยนะ 💗
+            </p>
+        </div>
+
         <button class="letter-button" id="nextLetterButton">
             ต่อไปปปป ♡
         </button>
+
         <div class="paper-decoration bottom-decoration">♡</div>
     </div>
 </div>
@@ -144,18 +180,22 @@ const secondLetter = `
         <div class="paper-decoration">♡ ✦ ♡</div>
         <h2>มีอะไรจะถามหน่อย ♡</h2>
         <div class="divider"></div>
+
         <p class="question-text">
             เป็นแฟนกันไหม?
             <br>♡
         </p>
+
         <div class="answer-buttons">
             <button class="letter-button yes-button" id="yesButton">
                 เป็น!!!
             </button>
+
             <button class="letter-button no-button" id="noButton">
                 ไม่
             </button>
         </div>
+
         <div class="paper-decoration bottom-decoration">♡</div>
     </div>
 </div>
@@ -163,11 +203,71 @@ const secondLetter = `
 
 paperInner.innerHTML = firstLetter;
 
+
+// ======================================
+// REAL-TIME RELATIONSHIP TIMER
+// Starting date: 16 September 2026
+// Starting time: 00:00 Bangkok time
+// ======================================
+
+const startDate = new Date("2026-09-16T00:00:00+07:00");
+
+function updateRelationshipTimer() {
+    const now = new Date();
+
+    let difference = Math.max(
+        0,
+        now.getTime() - startDate.getTime()
+    );
+
+    const days = Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+    );
+
+    difference %= (1000 * 60 * 60 * 24);
+
+    const hours = Math.floor(
+        difference / (1000 * 60 * 60)
+    );
+
+    difference %= (1000 * 60 * 60);
+
+    const minutes = Math.floor(
+        difference / (1000 * 60)
+    );
+
+    difference %= (1000 * 60);
+
+    const seconds = Math.floor(
+        difference / 1000
+    );
+
+    document.getElementById("days").textContent = days;
+
+    document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
+}
+
+updateRelationshipTimer();
+setInterval(updateRelationshipTimer, 1000);
+
+
+// ======================================
+// ENVELOPE INTERACTIONS
+// ======================================
+
 function openEnvelope() {
     if (stage !== 0 || busy) return;
 
     busy = true;
     stage = 1;
+
     envelope.classList.add("open");
     hint.textContent = "Tap the letter to read it ♡";
 
@@ -198,8 +298,10 @@ paper.addEventListener("click", event => {
         return;
     }
 
-    if (currentLetter === 1 &&
-        !paper.classList.contains("flipped")) {
+    if (
+        currentLetter === 1 &&
+        !paper.classList.contains("flipped")
+    ) {
         paper.classList.add("flipped");
         stage = 3;
         hint.textContent = "There's something else inside ♡";
@@ -223,11 +325,17 @@ letterContainer.addEventListener("click", event => {
     }
 });
 
+
+// ======================================
+// SECOND LETTER
+// ======================================
+
 function switchLetter() {
     if (busy || currentLetter !== 1) return;
 
     busy = true;
     hint.textContent = "";
+
     paper.classList.add("folding");
 
     setTimeout(() => {
@@ -255,13 +363,20 @@ function switchLetter() {
             setTimeout(() => {
                 paper.classList.remove("second-emerge");
                 paper.classList.add("expanded");
+
                 stage = 4;
                 busy = false;
             }, 900);
 
         }, 450);
+
     }, 850);
 }
+
+
+// ======================================
+// YES BUTTON - CELEBRATION
+// ======================================
 
 function showCelebration() {
     resultScreen.className = "result-screen show celebration";
@@ -275,53 +390,95 @@ function showCelebration() {
         </div>
     `;
 
-    const emojis = ["💗", "💕", "💖", "✨", "🌸", "🎉", "💝", "❤️"];
+    const emojis = [
+        "💗", "💕", "💖", "✨",
+        "🌸", "🎉", "💝", "❤️"
+    ];
 
     for (let i = 0; i < 120; i++) {
         const piece = document.createElement("div");
+
         piece.className = "confetti";
-        piece.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+        piece.textContent =
+            emojis[Math.floor(Math.random() * emojis.length)];
+
         piece.style.left = Math.random() * 100 + "%";
-        piece.style.animationDuration = (2 + Math.random() * 4) + "s";
-        piece.style.animationDelay = Math.random() * 2 + "s";
-        piece.style.fontSize = (15 + Math.random() * 25) + "px";
+
+        piece.style.animationDuration =
+            (2 + Math.random() * 4) + "s";
+
+        piece.style.animationDelay =
+            Math.random() * 2 + "s";
+
+        piece.style.fontSize =
+            (15 + Math.random() * 25) + "px";
+
         resultScreen.appendChild(piece);
     }
 
     for (let i = 0; i < 12; i++) {
         const firework = document.createElement("div");
+
         firework.className = "firework";
-        firework.textContent = ["🎆", "🎇", "✨"][i % 3];
+
+        firework.textContent =
+            ["🎆", "🎇", "✨"][i % 3];
+
         firework.style.left = Math.random() * 90 + "%";
         firework.style.top = Math.random() * 80 + "%";
-        firework.style.animationDelay = Math.random() * 2 + "s";
+
+        firework.style.animationDelay =
+            Math.random() * 2 + "s";
+
         resultScreen.appendChild(firework);
     }
 }
+
+
+// ======================================
+// NO BUTTON
+// ======================================
 
 function showShutdown() {
     resultScreen.className = "result-screen show shutdown";
     resultScreen.innerHTML = "";
 }
 
+
+// ======================================
+// FLOATING PARTICLES
+// ======================================
+
 const particleEmojis = ["♡", "✦", "♥", "✨"];
 
 function createParticle() {
     const particle = document.createElement("span");
+
     particle.className = "floating-particle";
-    particle.textContent = particleEmojis[
-        Math.floor(Math.random() * particleEmojis.length)
-    ];
+
+    particle.textContent =
+        particleEmojis[
+            Math.floor(Math.random() * particleEmojis.length)
+        ];
+
     particle.style.left = Math.random() * 100 + "%";
-    particle.style.animationDuration = (5 + Math.random() * 6) + "s";
-    particle.style.fontSize = (12 + Math.random() * 14) + "px";
+
+    particle.style.animationDuration =
+        (5 + Math.random() * 6) + "s";
+
+    particle.style.fontSize =
+        (12 + Math.random() * 14) + "px";
 
     particles.appendChild(particle);
 
-    setTimeout(() => particle.remove(), 11000);
+    setTimeout(() => {
+        particle.remove();
+    }, 11000);
 }
 
 setInterval(createParticle, 700);
+
 </script>
 
 </body>
