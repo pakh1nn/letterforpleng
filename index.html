@@ -57,7 +57,6 @@
         <h1 id="title">A little something for you ♡</h1>
 
         <div class="envelope" id="envelope">
-
             <div class="envelope-back"></div>
             <div class="envelope-bottom"></div>
             <div class="flap"></div>
@@ -69,17 +68,13 @@
 
     </div>
 
-    <!-- LETTER -->
-
     <div class="letter-container" id="letterContainer">
 
         <div class="paper" id="paper">
 
             <div class="paper-inner" id="paperInner">
 
-                <!-- FIRST LETTER FRONT -->
                 <div class="paper-side paper-front">
-
                     <div class="paper-content">
 
                         <div class="paper-top-decoration">♡ ✦ ♡</div>
@@ -108,13 +103,9 @@
                         <div class="paper-bottom-decoration">♡</div>
 
                     </div>
-
                 </div>
 
-                <!-- FIRST LETTER BACK -->
-
                 <div class="paper-side paper-back">
-
                     <div class="paper-content">
 
                         <div class="paper-top-decoration">✦ ♡ ✦</div>
@@ -144,11 +135,9 @@
                         <div class="paper-bottom-decoration">♡</div>
 
                     </div>
-
                 </div>
 
             </div>
-
         </div>
 
         <div class="flip-hint" id="flipHint">
@@ -156,8 +145,6 @@
         </div>
 
     </div>
-
-    <!-- FLOATING PARTICLES -->
 
     <div class="particles" id="particles"></div>
 
@@ -238,8 +225,6 @@ const secondLetter = `
                 Surprise! There is another letter.
                 <br><br>
                 Write your second letter's message here.
-                You can tell another story, share a
-                memory, or write something special.
                 <br><br>
                 I hope this little surprise makes
                 your day even better.
@@ -255,25 +240,28 @@ const secondLetter = `
 
     <div class="paper-side paper-back">
         <div class="paper-content">
-            <div class="paper-top-decoration">✦ ♡ ✦</div>
-            <h2>Until Next Time ♡</h2>
+            <div class="paper-top-decoration">♡ ✦ ♡</div>
+
+            <h2>มีอะไรจะถามหน่อย ♡</h2>
+
             <div class="divider"></div>
-            <p>
-                Thank you for reading my letters.
-                <br><br>
-                I hope they made you smile.
-                <br><br>
-                Some things are better written
-                on paper, don't you think?
-                <br><br>
-                Remember that you are special.
+
+            <p class="question-text">
+                เป็นแฟนกันไหม? ♡
             </p>
-            <div class="signature">
-                Always yours ♡
+
+            <div class="answer-buttons">
+
+                <button class="letter-button" id="yesButton">
+                    เป็น!!!
+                </button>
+
+                <button class="letter-button" id="noButton">
+                    ไม่
+                </button>
+
             </div>
-            <button class="letter-button" id="restartButton">
-                Back to the beginning ♡
-            </button>
+
             <div class="paper-bottom-decoration">♡</div>
         </div>
     </div>
@@ -329,17 +317,11 @@ function switchLetter() {
     title.textContent = "A little surprise is coming... ♡";
     flipHint.textContent = "Getting another letter ready...";
 
-    // Fold the first letter
-
     paper.classList.add("folding");
 
     setTimeout(() => {
 
-        // Close the envelope
-
         envelope.classList.remove("opened");
-
-        // Replace the first letter with the second
 
         paperInner.innerHTML = secondLetter;
 
@@ -348,8 +330,6 @@ function switchLetter() {
 
         currentLetter = 2;
         stage = 1;
-
-        // Pull the second letter out
 
         envelope.classList.add("opened");
         paper.classList.add("second-letter");
@@ -417,8 +397,6 @@ letterContainer.addEventListener("click", function(event) {
     }
 
 });
-
-// FLOATING PARTICLES
 
 const particles = document.getElementById("particles");
 
